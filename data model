@@ -1,0 +1,133 @@
+# Data Model — **Aligned** (MVP)
+
+_A normalized, implementation-ready schema for a subscription-based motivational app focused on goals, habits, and a daily alignment ritual. Target DB: **PostgreSQL 14+**._
+
+---
+
+## 1) ER Diagram (Mermaid)
+
+```mermaid
+erDiagram
+  USER ||--o{ GOAL : "owns"
+  USER ||--o{ DAY_PLAN : "plans"
+  USER ||--o{ CHECK_IN : "ticks"
+  USER ||--o{ REFLECTION : "logs"
+  USER ||--o{ WEEKLY_REVIEW : "summarizes"
+  USER ||--|| SUBSCRIPTION : "has"
+  GOAL ||--o{ HABIT : "includes"
+  GOAL ||--o{ HABIT_SCHEDULE : "scheduled by"
+  HABIT ||--o{ CHECK_IN : "checked"
+
+  USER {
+    uuid id PK
+    text email UNIQUE
+    text name
+    text tz
+    text auth_provider  // apple|google|email
+    timestamptz created_at
+    timestamptz updated_at
+    bool deleted DEFAULT false
+  }
+
+  SUBSCRIPTION {
+    uuid user_id PK FK
+    text provider       // revenuecat|stripe
+    text status         // active|trialing|canceled|grace
+    date trial_end
+    timestamptz renews_at
+    text product_id
+    text entitlement
+    jsonb provider_meta
+    timestamptz updated_at
+  }
+
+  GOAL {
+    uuid id PK
+    uuid user_id FK
+    text title
+    text area           // health|money|career|relationships|custom
+    smallint importance // 1..3
+    date target_date
+    text status         // active|archived|completed
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  HABIT {
+    uuid id PK
+    uuid goal_id FK
+    text title
+    text frequency_type // daily|weekly
+    smallint planned_per_day
+    bool active
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  HABIT_SCHEDULE {
+    uuid id PK
+    uuid habit_id FK
+    smallint dow        // 0=Sun..6=Sat (for weekly)
+    bool enabled
+  }
+
+  DAY_PLAN {
+    uuid id PK
+    uuid user_id FK
+    date ymd UNIQUE(user_id, ymd)
+    text[] top_three   // up to 3 items
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  CHECK_IN {
+    uuid id PK
+    uuid user_id FK
+    date ymd
+    uuid habit_id FK
+    bool completed
+    timestamptz created_at
+    UNIQUE(user_id, ymd, habit_id)
+  }
+
+  REFLECTION {
+    uuid id PK
+    uuid user_id FK
+    date ymd UNIQUE(user_id, ymd)
+    smallint mood      // 1..5
+    smallint energy    // 1..5
+    text note
+    smallint priorities_completed // 0..3
+    smallint score     // 0..100 computed
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  WEEKLY_REVIEW {
+    uuid id PK
+    uuid user_id FK
+    date week_start     // Monday (ISO)
+    text summary
+    text next_focus
+    jsonb insights
+    UNIQUE(user_id, week_start)
+    timestamptz created_at
+  }
+
+  EVENT {
+    uuid id PK
+    uuid user_id FK
+    text name
+    jsonb props
+    timestamptz at
+    index(name, at)
+  }
+
+  RC_WEBHOOK {
+    uuid id PK
+    text event_type
+    jsonb payload
+    timestamptz received_at
+    bool processed DEFAULT false
+    text error
+  }
