@@ -1,0 +1,441 @@
+# Backlog — **Aligned** (MVP → Beta → GA)
+
+_A developer-friendly, implementation-ready backlog for GitHub. Use this as `planning/backlog.md`. IDs map to GitHub issues (labels & milestones below)._
+
+---
+
+## 0) Conventions
+
+- **IDs:** `ALN-<number>`; reference in commits/PRs (e.g., `feat: ALN-12 add reflection API`).
+- **Types:** `feat`, `tech`, `chore`, `docs`, `perf`, `sec`, `test`, `ops`.
+- **Priority (MoSCoW):** `Must`, `Should`, `Could`, `Won’t`.
+- **RICE:** Reach (R, weekly users impacted), Impact (I: 3=massive, 2=high, 1=med, 0.5=low), Confidence (C: 0–1), Effort (E: points). `Score = (R*I*C)/E`.
+- **Estimate:** **Story points** (1,2,3,5,8). 1 point ≈ 0.5–1 dev-day.
+- **Milestones:** `MVP`, `Beta`, `GA`.
+- **Definition of Done:** tests, docs, telemetry, feature flag, PR reviewed, CI green.
+
+**Labels**
+- `epic:<name>`, `prio:must|should|could`, `type:<type>`, `milestone:mvp|beta|ga`, `area:mobile|api|infra|data|growth|design|payments|security|analytics`.
+
+---
+
+## 1) Epic List
+
+1. **E1 — Core Data & Auth**
+2. **E2 — Onboarding (Areas → Goals → Habits → Sprint)**
+3. **E3 — Daily Alignment Ritual (Morning/Evening)**
+4. **E4 — Alignment Score Engine**
+5. **E5 — Goals & Habits Management**
+6. **E6 — Weekly Review**
+7. **E7 — Notifications**
+8. **E8 — Subscription / Paywall (RevenueCat)**
+9. **E9 — Data Export & Account Deletion**
+10. **E10 — Mobile App Shell (RN) & Offline Cache**
+11. **E11 — Observability & Analytics**
+12. **E12 — Security, Privacy, Compliance**
+13. **E13 — Growth: Paywall, Pricing A/B, Funnels**
+14. **E14 — Performance & Quality (p95 budgets)**
+15. **E15 — Ops/CI/CD & Release**
+
+---
+
+## 2) Backlog Summary (RICE-ordered within epics)
+
+> _Note: RICE values are directional for prioritization. Adjust as you learn._
+
+| ID | Title | Epic | Type | Prio | Milestone | R | I | C | E | **RICE** |
+|---:|---|---|---|---|---|---:|---:|---:|---:|---:|
+| ALN-1 | Bootstrap API service & DB schema | E1 | tech | Must | MVP | 800 | 2.0 | 0.8 | 5 | 256 |
+| ALN-2 | OAuth (Apple/Google) → JWT | E1 | feat | Must | MVP | 800 | 2.0 | 0.7 | 5 | 224 |
+| ALN-5 | Onboarding wizard | E2 | feat | Must | MVP | 700 | 2.0 | 0.7 | 8 | 122.5 |
+| ALN-11 | Morning ritual (Top-3 + planned habits) | E3 | feat | Must | MVP | 700 | 2.0 | 0.7 | 5 | 196 |
+| ALN-12 | Evening ritual (check-ins + reflection) | E3 | feat | Must | MVP | 700 | 2.0 | 0.7 | 5 | 196 |
+| ALN-16 | Score engine v1 (compute/store) | E4 | feat | Must | MVP | 700 | 2.0 | 0.7 | 3 | 326.7 |
+| ALN-21 | Goals CRUD | E5 | feat | Must | MVP | 600 | 1.5 | 0.8 | 5 | 144 |
+| ALN-22 | Habits CRUD + schedule | E5 | feat | Must | MVP | 600 | 1.5 | 0.8 | 5 | 144 |
+| ALN-26 | Weekly review summary (Sun) | E6 | feat | Should | MVP | 500 | 1.5 | 0.7 | 5 | 105 |
+| ALN-31 | Notification windows & reminders | E7 | feat | Must | MVP | 650 | 1.5 | 0.7 | 5 | 136.5 |
+| ALN-36 | RevenueCat integration + paywall | E8 | feat | Must | MVP | 500 | 2.0 | 0.8 | 5 | 160 |
+| ALN-37 | Paywall screens & restore purchases | E8 | feat | Must | MVP | 500 | 2.0 | 0.8 | 3 | 266.7 |
+| ALN-41 | Export data (JSON/CSV) | E9 | feat | Should | MVP | 300 | 1.0 | 0.8 | 3 | 80 |
+| ALN-42 | Delete account (hard delete pipeline) | E9 | sec | Must | MVP | 300 | 1.5 | 0.9 | 3 | 135 |
+| ALN-46 | RN app shell + navigation | E10 | tech | Must | MVP | 700 | 1.5 | 0.8 | 5 | 168 |
+| ALN-47 | Offline cache for rituals | E10 | feat | Should | MVP | 600 | 1.5 | 0.7 | 5 | 126 |
+| ALN-51 | Analytics events (spec + SDK) | E11 | feat | Must | MVP | 800 | 1.5 | 0.8 | 3 | 320 |
+| ALN-56 | PII policy + encryption at rest | E12 | sec | Must | MVP | 300 | 1.5 | 0.9 | 3 | 135 |
+| ALN-61 | Pricing experiments A/B | E13 | feat | Should | Beta | 400 | 1.5 | 0.6 | 5 | 72 |
+| ALN-66 | Home load p95 ≤ 800ms | E14 | perf | Must | MVP | 800 | 1.0 | 0.9 | 3 | 240 |
+| ALN-71 | CI/CD pipeline & release tagging | E15 | ops | Must | MVP | 800 | 1.5 | 0.9 | 3 | 360 |
+
+> The full detailed stories (with acceptance criteria & tasks) are listed below by epic.
+
+---
+
+## 3) Detailed Backlog by Epic
+
+### E1 — Core Data & Auth
+
+**Goal:** Stand up secure API + DB and baseline domain entities.
+
+- **ALN-1 — Bootstrap API service & DB schema**  
+  _type:_ tech • _prio:_ Must • _milestone:_ MVP • _est:_ 5  
+  **Acceptance**  
+  - Running service with health check `/healthz`  
+  - Postgres migrations for `app_user, goal, habit, day_plan, check_in, reflection, weekly_review, subscription, sub_webhook_inbox`  
+  - Local dev via `docker-compose`  
+  **Tasks**  
+  - Scaffold service (FastAPI/Express/Nest)  
+  - Add migration tool (Alembic/Prisma/Knex)  
+  - Write initial DDL from `docs/data-model.md`  
+  - Containerize & compose (DB + API)
+
+- **ALN-2 — OAuth (Apple/Google) → JWT**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Sign-in via Apple & Google on mobile  
+  - Server validates tokens; issues short-lived JWT + refresh  
+  - User row created/upserted; TZ resolved  
+  **Tasks**  
+  - Configure Apple Sign In / Google OAuth cred  
+  - Implement `/auth/signin`, `/auth/refresh`  
+  - Store minimal profile; add tests
+
+- **ALN-3 — RBAC skeleton & scopes**  
+  _type:_ sec • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Middleware enforcing user resource ownership  
+  - Scopes for `read:self`, `write:self`  
+  **Tasks**  
+  - JWT claims & policy checks
+
+- **ALN-4 — Error schema & pagination standard**  
+  _type:_ tech • _prio:_ Should • _est:_ 1  
+  **Acceptance**  
+  - Standard error JSON & cursor pagination util shared
+
+---
+
+### E2 — Onboarding (Areas → Goals → Habits → Sprint)
+
+- **ALN-5 — Onboarding wizard (3 steps)**  
+  _type:_ feat • _prio:_ Must • _est:_ 8  
+  **Acceptance**  
+  - Step 1: choose areas (chips)  
+  - Step 2: create 1–3 goals (title, area, importance, target date)  
+  - Step 3: add 1–3 habits per goal; set frequency (daily/weekly)  
+  - Step 4: set weekly sprint focus (one-liner)  
+  - On completion, Home is populated; analytics `onboarding_completed` fires  
+  **Tasks**  
+  - RN UI screens + state machine  
+  - API: `POST /goals`, `POST /habits`, `POST /review` (week focus)  
+  - Validation & free-tier limits (1 goal, 3 habits)
+
+- **ALN-6 — Empty states & examples**  
+  _type:_ design • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Empty illustrations & example text for first open  
+  **Tasks**  
+  - Content & illustration assets
+
+- **ALN-7 — Onboarding telemetry & funnel**  
+  _type:_ analytics • _prio:_ Must • _est:_ 2  
+  **Acceptance**  
+  - Event per step recorded; dashboard shows drop-off
+
+---
+
+### E3 — Daily Alignment Ritual (Morning/Evening)
+
+- **ALN-11 — Morning ritual**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Input Top-3; confirm planned habits visible  
+  - Submit creates `day_plan(ymd, top_three)` (idempotent)  
+  - Works offline; syncs later  
+  **Tasks**  
+  - RN UI + local store  
+  - API `POST /day-plan` (upsert)  
+  - Offline queue
+
+- **ALN-12 — Evening ritual**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Toggle check-ins per habit; sliders for mood/energy; note ≤140 chars  
+  - Submit creates/updates `check_in` (per habit) & `reflection` row  
+  - Triggers score compute (ALN-16)  
+  **Tasks**  
+  - RN UI + validations  
+  - API `POST /checkins`, `POST /reflection`
+
+- **ALN-13 — Streak calculation (derived)**  
+  _type:_ feat • _prio:_ Should • _est:_ 3  
+  **Acceptance**  
+  - Streak increments only if both morning & evening exist for `ymd`  
+  - Reset rules match PRD; expose `GET /v1/streak`  
+  **Tasks**  
+  - Query/view or cached table  
+  - Unit & API tests
+
+---
+
+### E4 — Alignment Score Engine
+
+- **ALN-16 — Score engine v1**  
+  _type:_ feat • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - Computes score 0–100 on evening submit using formula in PRD  
+  - Stored in `reflection.score`; 7-day average API endpoint returns trend  
+  **Tasks**  
+  - Pure function + tests  
+  - Hook into reflection save; sparkline data endpoint
+
+- **ALN-17 — Guardrails & backfill**  
+  _type:_ tech • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Recompute script for a date range; cron safe
+
+---
+
+### E5 — Goals & Habits Management
+
+- **ALN-21 — Goals CRUD**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - List/create/edit/archive goals; archived excluded from rituals/score  
+  - Free-tier limit enforced  
+  **Tasks**  
+  - RN screens; API GET/POST/PATCH
+
+- **ALN-22 — Habits CRUD + schedule**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Daily/weekly schedule (DOW) configuration  
+  - Planned-per-day integer; active toggle  
+  **Tasks**  
+  - RN forms; API; validations
+
+- **ALN-23 — Goal/ Habit reordering**  
+  _type:_ feat • _prio:_ Could • _est:_ 3  
+  **Acceptance**  
+  - Drag to reorder in lists; persisted order
+
+---
+
+### E6 — Weekly Review
+
+- **ALN-26 — Weekly review summary (Sun)**  
+  _type:_ feat • _prio:_ Should • _est:_ 5  
+  **Acceptance**  
+  - Auto summary: streak, score trend, top habits done, suggested next focus  
+  - User can set `next_focus`; analytics event logged  
+  **Tasks**  
+  - API aggregation; RN UI
+
+- **ALN-27 — Export weekly PDF (basic)**  
+  _type:_ feat • _prio:_ Could • _est:_ 3  
+  **Acceptance**  
+  - Share sheet with PDF summary; branding
+
+---
+
+### E7 — Notifications
+
+- **ALN-31 — Reminder windows & quiet hours**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Morning window (e.g., 6–10), evening (7–10), snooze 15/30/60, quiet hours  
+  - One reminder per window; respects OS DND  
+  **Tasks**  
+  - Local notifications (RN) + server hints  
+  - Settings screen
+
+- **ALN-32 — Missed ritual nudge**  
+  _type:_ feat • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Gentle nudge next morning if evening missed (once)
+
+---
+
+### E8 — Subscription / Paywall
+
+- **ALN-36 — RevenueCat integration & entitlements**  
+  _type:_ feat • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Products synced; entitlement `premium` toggles features  
+  - Webhook inbox processes events idempotently  
+  **Tasks**  
+  - SDK wiring iOS/Android; server webhook; subscription table upsert
+
+- **ALN-37 — Paywall UI + restore purchases**  
+  _type:_ feat • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - Paywall with plan selector, trial copy, restore purchases  
+  - Gated features prompt paywall correctly  
+  **Tasks**  
+  - RN screens; edge cases (declines, restores)
+
+- **ALN-38 — Free vs Premium limits enforcement**  
+  _type:_ feat • _prio:_ Must • _est:_ 2  
+  **Acceptance**  
+  - Free: 1 goal, ≤3 habits, last 7 days history  
+  - Premium: unlimited, weekly review, trends, export
+
+---
+
+### E9 — Data Export & Account Deletion
+
+- **ALN-41 — Export data (JSON/CSV)**  
+  _type:_ feat • _prio:_ Should • _est:_ 3  
+  **Acceptance**  
+  - User can export all personal data via share/email; audit event logged
+
+- **ALN-42 — Delete account (GDPR/CCPA)**  
+  _type:_ sec • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - Immediate redaction for reflections; full delete within 30 days  
+  - Confirmation flow; audit event
+
+---
+
+### E10 — Mobile App Shell & Offline
+
+- **ALN-46 — RN app shell, theming, navigation**  
+  _type:_ tech • _prio:_ Must • _est:_ 5  
+  **Acceptance**  
+  - Bottom tabs: Home, Goals, Review, Settings  
+  - Light/dark themes; accessible colors
+
+- **ALN-47 — Offline cache for rituals**  
+  _type:_ feat • _prio:_ Should • _est:_ 5  
+  **Acceptance**  
+  - Morning/Evening rituals usable offline; queued sync; conflict policy LWW
+
+- **ALN-48 — Error & empty states framework**  
+  _type:_ design • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Standard components for retry, empty, loading
+
+---
+
+### E11 — Observability & Analytics
+
+- **ALN-51 — Analytics event spec + SDK wiring**  
+  _type:_ feat • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - Events from PRD §15 emitted with user-level anon IDs  
+  - Back-end logs correlated (trace ID)
+
+- **ALN-52 — Dashboards (activation, retention, paywall)**  
+  _type:_ analytics • _prio:_ Should • _est:_ 3  
+  **Acceptance**  
+  - Activation funnel (install→onboarding→DAR)  
+  - D1/D7/D30 retention; paywall conversion
+
+- **ALN-53 — Error tracking & crash reporting**  
+  _type:_ ops • _prio:_ Must • _est:_ 2  
+  **Acceptance**  
+  - Sentry/Crashlytics integrated mobile + API
+
+---
+
+### E12 — Security, Privacy, Compliance
+
+- **ALN-56 — PII policy & encryption at rest**  
+  _type:_ sec • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - DB encryption (disk) + column strategy for `reflection.note` ready  
+  - Secrets via env/vault; no secrets in repo
+
+- **ALN-57 — Rate limits & abuse protection**  
+  _type:_ sec • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Key endpoints rate-limited; login brute-force protected
+
+- **ALN-58 — Privacy policy & TOS docs**  
+  _type:_ docs • _prio:_ Must • _est:_ 2  
+  **Acceptance**  
+  - Markdown in `/docs/legal`; app links functional
+
+---
+
+### E13 — Growth: Paywall/Experiments
+
+- **ALN-61 — Pricing experiments (Plan A/B)**  
+  _type:_ feat • _prio:_ Should • _est:_ 5  
+  **Acceptance**  
+  - Experiment flag to switch price copy and trial length  
+  - Analytics attribution to plan variant
+
+- **ALN-62 — Paywall copy test (value proof)**  
+  _type:_ design • _prio:_ Should • _est:_ 2  
+  **Acceptance**  
+  - Two copy variants; conversion measured
+
+---
+
+### E14 — Performance & Quality
+
+- **ALN-66 — Home load p95 ≤ 800ms**  
+  _type:_ perf • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - Telemetry shows p95 under budget across 4G networks
+
+- **ALN-67 — API p95 submit ≤ 400ms**  
+  _type:_ perf • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - `POST /reflection` and `/checkins` under 400ms p95
+
+- **ALN-68 — A11y pass (WCAG 2.1 AA)**  
+  _type:_ test • _prio:_ Must • _est:_ 2  
+  **Acceptance**  
+  - VoiceOver labels, contrast, dynamic type verified
+
+---
+
+### E15 — Ops / CI / Release
+
+- **ALN-71 — CI/CD pipeline & release tagging**  
+  _type:_ ops • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - GitHub Actions: lint/test/pre-commit → build artifacts  
+  - Semantic-release or manual tag `vX.Y.Z` on `main`
+
+- **ALN-72 — Beta distribution (TF/Closed tracks)**  
+  _type:_ ops • _prio:_ Must • _est:_ 3  
+  **Acceptance**  
+  - iOS TestFlight + Google Closed Track configured, invite list managed
+
+- **ALN-73 — Crash-free sessions ≥ 99.8%**  
+  _type:_ ops • _prio:_ Must • _est:_ 2  
+  **Acceptance**  
+  - Release gates block promotion if below SLO
+
+---
+
+## 4) Dependencies
+
+- `ALN-1` → all API stories  
+- `ALN-2` → any story needing authenticated calls (most UI)  
+- `ALN-16` depends on `ALN-12`  
+- `ALN-36/37/38` depend on app shell `ALN-46`  
+- `ALN-31` depends on ritual screens `ALN-11/12`  
+- `ALN-51` precedes dashboards `ALN-52` and experiments `ALN-61/62`
+
+---
+
+## 5) MVP Scope Checklist
+
+- **Must-haves (ship blocker):** ALN-1, 2, 5, 11, 12, 16, 21, 22, 31, 36, 37, 38, 41(or 42 chosen), 42, 46, 51, 66, 67, 71, 72, 73  
+- **Should-haves:** ALN-26, 47, 52, 56, 57, 68  
+- **Could-haves:** ALN-23, 27, 32, 61, 62
+
+---
+
+## 6) Acceptance Criteria Templates (Use in GitHub issues)
+
+**Given/When/Then**
+```text
+Given I am an authenticated user
+When I complete the Evening ritual with at least one habit check-in
+Then a reflection row is saved, the score is computed (0–100), and the Home sparkline updates within 1s
+And analytics events 'evening_ritual_submitted' and 'alignment_score_computed' are emitted
