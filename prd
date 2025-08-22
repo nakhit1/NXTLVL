@@ -1,0 +1,154 @@
+# PRD — **Aligned** (Working Title)  
+_A subscription-based motivational app that keeps you aligned with goals and growing as a person._
+
+---
+
+## 1) Summary
+
+**Problem:** People set goals but lose alignment day-to-day. Existing habit apps track checkboxes without tying back to meaningful goals or reflective growth.
+
+**Solution:** **Aligned** pairs a lightweight **Daily Alignment Ritual** (morning plan + evening review) with **goal-linked habits**, **weekly sprints**, and a simple **Alignment Score** to measure if daily actions match stated goals. Monetized via subscription.
+
+**Platforms:** iOS/Android (React Native or native), web (Phase 2).  
+**Business Model:** Subscription (monthly/annual), free trial, gated premium features.
+
+---
+
+## 2) Goals / Non-Goals
+
+**Goals**
+- Increase consistency in pursuit of 1–3 high-impact goals.
+- Make reflection frictionless (≤ 60 seconds each session).
+- Provide measurable **Alignment Score** + streaks to reinforce behavior.
+- Monetize with a clean, value-driven paywall (high trial→sub conversion).
+
+**Non-Goals (MVP)**
+- Social/community feeds
+- Complex task management (projects, kanban)
+- Coaching marketplace / live coaching
+
+---
+
+## 3) Users & Personas
+
+- **The Striver (Primary):** 18–40, busy professional/student. Wants structure to hit fitness/finance/career goals.
+- **The Builder (Secondary):** Entrepreneur/creator balancing multiple initiatives; wants weekly sprints and tight review loops.
+
+Key needs: clarity (top priorities), reminders, fast check-ins, visible progress tied to goals.
+
+---
+
+## 4) Success Metrics (MVP Targets)
+
+- **Activation:** ≥ 65% complete onboarding Day 0  
+- **D1 retention:** ≥ 45% | **D7:** ≥ 25% | **D30:** ≥ 12%  
+- **Weekly ritual adherence:** ≥ 3.5 sessions/week avg (Mon–Sun)  
+- **Trial→Paid conversion:** ≥ 6–10%  
+- **Refund rate:** ≤ 2% monthly  
+- **Crash-free sessions:** ≥ 99.8%  
+- **p95 home screen load:** ≤ 800ms on 4G
+
+---
+
+## 5) Scope (MVP)
+
+1. **Onboarding to Alignment**
+   - Pick 3 life areas (e.g., Health, Money, Career, Relationships)  
+   - Set 1–3 **Goals** (SMART-lite)  
+   - Attach 1–5 **Habits** per goal  
+   - Define weekly **Sprint** focus
+
+2. **Daily Alignment Ritual (DAR)**
+   - **Morning (≤45s):** Top 3 priorities, planned habits, quick intention  
+   - **Evening (≤60s):** Habit check-ins, mood/energy, brief reflection, **Alignment Score** update
+
+3. **Alignment Score**
+   - A single number (0–100) computed daily + rolling 7-day trend
+
+4. **Weekly Review**
+   - Sprint recap, wins, blockers, next-week focus (auto-suggest based on data)
+
+5. **Notifications**
+   - Smart reminders for morning/evening; snooze; quiet hours
+
+6. **Subscription & Paywall**
+   - Premium gates: unlimited goals, weekly reviews, analytics, historical insights, export
+
+7. **Data Export & Privacy**
+   - Export JSON/CSV; account deletion; transparent privacy
+
+---
+
+## 6) Monetization
+
+- **Pricing (A/B):**  
+  - Plan A: **$7.99/mo** or **$59.99/yr** (14-day trial)  
+  - Plan B: **$9.99/mo** or **$69.99/yr** (7-day trial)  
+- **Free Tier:** 1 goal, up to 3 habits, basic reminders, last 7 days history  
+- **Premium:** unlimited goals/habits, weekly review, Alignment Score trends, advanced reminders, export, widgets
+
+---
+
+## 7) Functional Requirements (User Stories + Acceptance)
+
+### 7.1 Onboarding
+- **US-ONB-1**: As a user, I can choose life areas and create up to 3 goals.  
+- **US-ONB-2**: As a user, I can attach habits to goals with a schedule.
+
+### 7.2 Daily Alignment Ritual (DAR)
+- **US-DAR-1 (Morning):** Set Top 3 priorities + confirm planned habits.  
+- **US-DAR-2 (Evening):** Check-in habits, mood/energy, reflection.  
+- **US-DAR-3:** Streaks increment only if both Morning and Evening are completed.
+
+### 7.3 Goals, Habits, Sprints
+- CRUD for goals, habits, and weekly sprint focus.
+
+### 7.4 Alignment Score
+- Updates daily on evening submit, shows 7-day trend.
+
+### 7.5 Weekly Review
+- Sundays show recap + next-week prompt.
+
+### 7.6 Notifications
+- Configurable windows, snooze, quiet hours.
+
+### 7.7 Subscription
+- Paywall triggers on premium feature use. Trial + restore supported.
+
+### 7.8 Data
+- Export/delete fully supported.
+
+### 7.9 Accessibility & Offline
+- WCAG 2.1 AA compliance; DAR works offline and syncs later.
+
+---
+
+## 8) Alignment Score (Formula v1)
+
+**DailyScore (0–100) =**  
+`(HabitAdherence * 0.55) + (PriorityCompletion * 0.25) + (ReflectionConsistency * 0.10) + (MoodEnergyStability * 0.10)`
+
+---
+
+## 9) Non-Functional Requirements
+
+- **Performance:** p95 home load ≤ 800ms  
+- **Reliability:** 99.9% API availability  
+- **Security:** TLS, encryption, JWT  
+- **Privacy:** GDPR/CCPA compliant  
+- **Accessibility:** WCAG 2.1 AA  
+- **Localization:** en-US MVP
+
+---
+
+## 10) User Flows
+
+```mermaid
+flowchart TD
+  A[Install/Open] --> B[Onboarding: Areas → Goals → Habits → Sprint]
+  B --> C[Home: Morning Ritual]
+  C --> D[Day Actions: Reminders / Check-ins]
+  D --> E[Home: Evening Ritual → Submit]
+  E --> F[Alignment Score Update + Streak]
+  F --> G[Weekly Review (Sun)]
+  G --> H[Paywall Trigger if Premium Feature]
